@@ -47,3 +47,32 @@ close_ticket = [ticket for ticket in tickets if ticket.status !="Open"]
 
 print("open ticket is :", len(open_ticket))
 print("open ticket is :", len(close_ticket))
+
+# TASK 2: Group tickets by priority
+grouped_tickets: dict[str, list[Ticket]] = {}
+
+# A normal loop is clearer here because we build and update dictionary groups.
+for ticket in tickets:
+
+    if ticket.priority not in grouped_tickets:
+        grouped_tickets[ticket.priority] = []
+
+    grouped_tickets[ticket.priority].append(ticket)
+
+
+print("\nTickets Grouped By Priority:")
+
+for priority, ticket_list in grouped_tickets.items():
+    print(priority, ":", len(ticket_list), "tickets")
+
+
+# TASK 3: Sort tickets by created date
+sorted_tickets = sorted(
+    tickets,
+    key=lambda ticket: ticket.created_date
+)
+
+print("\nTickets Sorted By Created Date:")
+
+for ticket in sorted_tickets:
+    print(ticket.subject, "-", ticket.created_date.date())
