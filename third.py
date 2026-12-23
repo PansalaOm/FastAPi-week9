@@ -1,49 +1,85 @@
+
+from second import Ticket
 from datetime import datetime
 
-
-class Ticket:
-
-    def __init__(
-        self,
-        subject: str,
-        priority: str,
-        status: str,
-        created_date: datetime
-    ) -> None:
-        self.subject = subject
-        self.priority = priority
-        self.status = status
-        self.created_date = created_date
-
-
-# Create 20 ticket objects
-tickets: list[Ticket] = [
+# Create 20 tickets
+tickets = [
     Ticket("Login issue", "High", "Open", datetime(2026, 12, 1)),
-    Ticket("Payment issue", "Low", "Closed", datetime(2026, 12, 2)),
-    Ticket("Network issue", "Medium", "Open", datetime(2026, 12, 3)),
-    Ticket("Server issue", "High", "Open", datetime(2026, 12, 4)),
-    Ticket("Email issue", "Low", "Closed", datetime(2026, 12, 5)),
-    Ticket("Password issue", "Medium", "Open", datetime(2026, 12, 6)),
-    Ticket("Database issue", "High", "Closed", datetime(2026, 12, 7)),
-    Ticket("Website issue", "Low", "Open", datetime(2026, 12, 8)),
-    Ticket("API issue", "Medium", "Open", datetime(2026, 12, 9)),
-    Ticket("App issue", "High", "Open", datetime(2026, 12, 10)),
-    Ticket("UI issue", "Low", "Closed", datetime(2026, 12, 11)),
-    Ticket("Security issue", "High", "Open", datetime(2026, 12, 12)),
-    Ticket("Bug issue", "Medium", "Closed", datetime(2026, 12, 13)),
-    Ticket("Upload issue", "Low", "Open", datetime(2026, 12, 14)),
-    Ticket("Download issue", "Medium", "Open", datetime(2026, 12, 15)),
-    Ticket("Cache issue", "High", "Closed", datetime(2026, 12, 16)),
-    Ticket("Mobile issue", "Low", "Open", datetime(2026, 12, 17)),
-    Ticket("Cloud issue", "Medium", "Closed", datetime(2026, 12, 18)),
-    Ticket("Storage issue", "High", "Open", datetime(2026, 12, 19)),
-    Ticket("Printer issue", "Low", "Closed", datetime(2026, 12, 20)),
+    Ticket("Payment failed", "High", "Closed", datetime(2026, 12, 2)),
+    Ticket("UI problem", "Low", "Open", datetime(2026, 12, 3)),
+    Ticket("Server error", "High", "Open", datetime(2026, 12, 4)),
+    Ticket("Password reset", "Medium", "Closed", datetime(2026, 12, 5)),
+    Ticket("Database issue", "High", "Open", datetime(2026, 12, 6)),
+    Ticket("Page loading", "Low", "Open", datetime(2026, 12, 7)),
+    Ticket("Email issue", "Medium", "Closed", datetime(2026, 12, 8)),
+    Ticket("API issue", "High", "Open", datetime(2026, 12, 9)),
+    Ticket("Profile update", "Low", "Closed", datetime(2026, 12, 10)),
+    Ticket("Registration issue", "Medium", "Open", datetime(2026, 12, 11)),
+    Ticket("App crash", "High", "Open", datetime(2026, 12, 12)),
+    Ticket("Notification issue", "Low", "Closed", datetime(2026, 12, 13)),
+    Ticket("Upload failed", "Medium", "Open", datetime(2026, 12, 14)),
+    Ticket("Network issue", "High", "Closed", datetime(2026, 12, 15)),
+    Ticket("Dashboard issue", "Low", "Open", datetime(2026, 12, 16)),
+    Ticket("Search issue", "Medium", "Open", datetime(2026, 12, 17)),
+    Ticket("Security issue", "High", "Open", datetime(2026, 12, 18)),
+    Ticket("Logout issue", "Low", "Closed", datetime(2026, 12, 19)),
+    Ticket("Report issue", "Medium", "Open", datetime(2026, 12, 20))
 ]
 
+# 1. Count open and closed tickets
 
-open_ticket = [ticket for ticket in tickets if ticket.status == "Open"]
+# List comprehension is clearer for filtering tickets.
+open_tickets = [ticket for ticket in tickets if ticket.status == "Open"]
+closed_tickets = [ticket for ticket in tickets if ticket.status == "Closed"]
 
-close_ticket = [ticket for ticket in tickets if ticket.status !="Open"]
+print("Total open tickets:", len(open_tickets))
+print("Total closed tickets:", len(closed_tickets))
 
-print("open ticket is :", len(open_ticket))
-print("open ticket is :", len(close_ticket))
+
+# 2. Group tickets by priority
+
+# Normal loop is clearer for grouping because
+# we append tickets into different dictionary lists.
+
+grouped_tickets: dict[str, list[Ticket]] = {
+    "High": [],
+    "Medium": [],
+    "Low": []
+}
+
+for ticket in tickets:
+    grouped_tickets[ticket.priority].append(ticket)
+
+print("\nTickets grouped by priority:")
+
+for priority, ticket_list in grouped_tickets.items():
+    print(priority, ":", len(ticket_list), "tickets")
+
+
+# 3. Sort tickets by created date
+
+sorted_tickets = sorted(
+    tickets,
+    key=lambda ticket: ticket.created_date
+)
+
+print("\nTickets sorted by created date:")
+
+for ticket in sorted_tickets:
+    print(ticket.subject, ticket.created_date)
+
+
+# 4. Display open tickets
+
+print("\nOpen tickets:")
+
+for ticket in open_tickets:
+    print(ticket.subject)
+
+
+# 5. Display closed tickets
+
+print("\nClosed tickets:")
+
+for ticket in closed_tickets:
+    print(ticket.subject)

@@ -1,21 +1,32 @@
+# this exercise learn object refrencing and method oop Eccapulation
+from __future__ import annotations
+
 from datetime import datetime
 
 
 class Ticket :
 
-   def __init__(self,subject,priority,status,created_date)-> None:
-      self.subject = subject
-      self.priority = priority
-      self.status = status
-      self.created_date = created_date
+    def __init__(
+        self,
+        subject: str,
+        priority: str,
+        status: str,
+        created_date: datetime
+    ) -> None:
+        self.subject = subject
+        self.priority = priority
+        self.status = status
+        self.created_date = created_date
+        self.assigned_agent: Agent | None = None
 
-   def Display_data(self) -> str:
-      return(
-         f"Subject: {self.subject}",
-         f"Priority: {self.priority}"
-         f"Status: {self.status}"
-         f"Created: {self.created_date}"
-      )
+    def summary(self) -> str:
+     return (
+        f"Subject: {self.subject}, "
+        f"Priority: {self.priority}, "
+        f"Status: {self.status}, "
+        f"Created: {self.created_date}"
+     )
+      
 
 
 ticket1 = Ticket(
@@ -25,7 +36,7 @@ ticket1 = Ticket(
     datetime(2026, 12, 21)
 )
 
-print(ticket1.Display_data())
+print(ticket1.summary())
 
 
 class Agent:
@@ -45,7 +56,7 @@ class Agent:
         print("Assigned Tickets:")
 
         for ticket in self.assigned_tickets:
-            print(ticket.Display_data())
+            print(ticket.summary())
 
 
 agent1 = Agent("Om",1)
