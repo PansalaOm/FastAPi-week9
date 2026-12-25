@@ -2,28 +2,28 @@
 from second import Ticket
 from datetime import datetime
 
-# Create 20 tickets
-tickets = [
-    Ticket("Login issue", "High", "Open", datetime(2026, 12, 1)),
-    Ticket("Payment failed", "High", "Closed", datetime(2026, 12, 2)),
-    Ticket("UI problem", "Low", "Open", datetime(2026, 12, 3)),
-    Ticket("Server error", "High", "Open", datetime(2026, 12, 4)),
-    Ticket("Password reset", "Medium", "Closed", datetime(2026, 12, 5)),
-    Ticket("Database issue", "High", "Open", datetime(2026, 12, 6)),
-    Ticket("Page loading", "Low", "Open", datetime(2026, 12, 7)),
-    Ticket("Email issue", "Medium", "Closed", datetime(2026, 12, 8)),
-    Ticket("API issue", "High", "Open", datetime(2026, 12, 9)),
-    Ticket("Profile update", "Low", "Closed", datetime(2026, 12, 10)),
-    Ticket("Registration issue", "Medium", "Open", datetime(2026, 12, 11)),
-    Ticket("App crash", "High", "Open", datetime(2026, 12, 12)),
-    Ticket("Notification issue", "Low", "Closed", datetime(2026, 12, 13)),
-    Ticket("Upload failed", "Medium", "Open", datetime(2026, 12, 14)),
-    Ticket("Network issue", "High", "Closed", datetime(2026, 12, 15)),
-    Ticket("Dashboard issue", "Low", "Open", datetime(2026, 12, 16)),
-    Ticket("Search issue", "Medium", "Open", datetime(2026, 12, 17)),
-    Ticket("Security issue", "High", "Open", datetime(2026, 12, 18)),
-    Ticket("Logout issue", "Low", "Closed", datetime(2026, 12, 19)),
-    Ticket("Report issue", "Medium", "Open", datetime(2026, 12, 20))
+# Create 20 tickets with mixed dates
+tickets: list[Ticket] = [
+    Ticket("Login issue", "High", "Open", datetime(2026, 12, 15)),
+    Ticket("Payment failed", "High", "Closed", datetime(2026, 12, 3)),
+    Ticket("UI problem", "Low", "Open", datetime(2026, 12, 19)),
+    Ticket("Server error", "High", "Open", datetime(2026, 12, 1)),
+    Ticket("Password reset", "Medium", "Closed", datetime(2026, 12, 12)),
+    Ticket("Database issue", "High", "Open", datetime(2026, 12, 7)),
+    Ticket("Page loading", "Low", "Open", datetime(2026, 12, 18)),
+    Ticket("Email issue", "Medium", "Closed", datetime(2026, 12, 5)),
+    Ticket("API issue", "High", "Open", datetime(2026, 12, 10)),
+    Ticket("Profile update", "Medium", "Closed", datetime(2026, 12, 2)),
+    Ticket("Registration issue", "Low", "Open", datetime(2026, 12, 14)),
+    Ticket("App crash", "High", "Open", datetime(2026, 12, 8)),
+    Ticket("Notification issue", "Medium", "Closed", datetime(2026, 12, 20)),
+    Ticket("Upload failed", "Low", "Open", datetime(2026, 12, 4)),
+    Ticket("Network issue", "High", "Closed", datetime(2026, 12, 17)),
+    Ticket("Dashboard issue", "Medium", "Open", datetime(2026, 12, 9)),
+    Ticket("Search issue", "Low", "Open", datetime(2026, 12, 6)),
+    Ticket("Security issue", "High", "Open", datetime(2026, 12, 13)),
+    Ticket("Logout issue", "Medium", "Closed", datetime(2026, 12, 11)),
+    Ticket("Report issue", "Low", "Open", datetime(2026, 12, 16)),
 ]
 
 # 1. Count open and closed tickets

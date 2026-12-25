@@ -1,10 +1,11 @@
-# this exercise learn object refrencing and method oop Eccapulation
+
+# This exercise covers object referencing and OOP encapsulation.
 from __future__ import annotations
 
 from datetime import datetime
 
 
-class Ticket :
+class Ticket:
 
     def __init__(
         self,
@@ -20,23 +21,12 @@ class Ticket :
         self.assigned_agent: Agent | None = None
 
     def summary(self) -> str:
-     return (
-        f"Subject: {self.subject}, "
-        f"Priority: {self.priority}, "
-        f"Status: {self.status}, "
-        f"Created: {self.created_date}"
-     )
-      
-
-
-ticket1 = Ticket(
-    "Login problem",
-    "High",
-    "Open",
-    datetime(2026, 12, 21)
-)
-
-print(ticket1.summary())
+        return (
+            f"Subject: {self.subject}, "
+            f"Priority: {self.priority}, "
+            f"Status: {self.status}, "
+            f"Created: {self.created_date}"
+        )
 
 
 class Agent:
@@ -59,8 +49,18 @@ class Agent:
             print(ticket.summary())
 
 
-agent1 = Agent("Om",1)
+if __name__ == "__main__":
+    ticket1 = Ticket(
+        "Login problem",
+        "High",
+        "Open",
+        datetime(2026, 12, 21)
+    )
 
-agent1.assign_ticket(ticket1)
+    
 
-agent1.display_agent()
+    agent1 = Agent("Om", 1)
+
+    agent1.assign_ticket(ticket1)
+
+    agent1.display_agent()
