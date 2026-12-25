@@ -57,7 +57,7 @@ if __name__ == "__main__":
         datetime(2026, 12, 21)
     )
 
-    # print(ticket1.summary())
+    
 
     agent1 = Agent("Om", 1)
 
